@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#fff8f0">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Magic English — KG1 to Grade 4</title>
+<style>
+:root{
+  --cream:#fff8f0; --card:#ffffff; --ink:#2b2118; --ink2:#8a7866;
+  --teal:#17a58c; --green:#2fb27a; --coral:#ff6b6b; --yellow:#ffc23c; --blue:#3fa9f5;
+  --shadow:0 3px 0 #efe0cf, 0 8px 20px rgba(120,90,60,.10);
+  --shadow-sm:0 2px 0 #efe0cf;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden}
+body{
+  font-family:'Nunito','Quicksand','Segoe UI',Roboto,system-ui,sans-serif;
+  background:radial-gradient(120% 80% at 50% 0%, #fffaf3 0%, #fff1e0 55%, #ffe6cf 100%);
+  color:var(--ink);user-select:none;-webkit-user-select:none;touch-action:manipulation;
+  -webkit-text-size-adjust:100%;
+}
+button{font-family:inherit;border:0;background:none;color:inherit;cursor:pointer}
+#app{position:relative;display:flex;flex-direction:column;height:100vh;height:100dvh;max-width:560px;margin:0 auto;overflow:hidden}
+
+/* ---------- top bar ---------- */
+.top{display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top)) 12px 6px;flex:0 0 auto}
+.top.hide{display:none}
+.iconbtn{width:48px;height:48px;border-radius:16px;background:#fff;box-shadow:var(--shadow);
+  display:grid;place-items:center;flex:0 0 auto}
+.iconbtn:active{transform:translateY(2px);box-shadow:var(--shadow-sm)}
+.iconbtn svg,.iconbtn .pic{width:26px;height:26px}
+.title{flex:1;font-weight:800;font-size:18px;line-height:1.15;overflow:hidden}
+.title small{display:block;font-weight:600;font-size:12px;color:var(--ink2)}
+.bar{flex:1;height:12px;border-radius:99px;background:#ffe7d2;overflow:hidden;min-width:40px}
+.bar>i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#2fb27a,#17a58c);transition:width .3s}
+.chip{display:flex;align-items:center;gap:5px;background:#fff;border-radius:99px;padding:7px 12px;
+  font-weight:800;font-size:15px;box-shadow:var(--shadow-sm);flex:0 0 auto}
+.chip .pic{width:20px;height:20px}
+.chip.bump{animation:bump .45s ease}
+@keyframes bump{0%{transform:scale(1)}45%{transform:scale(1.2)}100%{transform:scale(1)}}
+
+/* ---------- screens ---------- */
+#screen{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  padding:4px 14px calc(16px + env(safe-area-inset-bottom))}
+.screen{animation:fade .18s ease;min-height:100%;display:flex;flex-direction:column;justify-content:safe center}
+.shopscr,.homescr{justify-content:center}
+.homescr .levels{flex:0 0 auto;align-content:start}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ---------- pictures ---------- */
+.pic{display:inline-flex;width:1em;height:1em;vertical-align:-.12em;line-height:0}
+.pic svg{width:100%;height:100%;display:block}
+
+/* ---------- home ---------- */
+.hero{text-align:center;padding:6px 6px 10px}
+.hero h1{margin:2px 0 2px;font-size:30px;letter-spacing:-.5px}
+.hero h1 .pic{width:34px;height:34px}
+.hero p{margin:0;color:var(--ink2);font-weight:700;font-size:14px}
+.levels{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px;flex:1;align-content:center}
+.lv{position:relative;background:#fff;border-radius:22px;padding:14px 12px 12px;box-shadow:var(--shadow);
+  text-align:left;overflow:hidden;min-height:104px}
+.lv:active{transform:translateY(2px);box-shadow:var(--shadow-sm)}
+.lv .n{font-weight:900;font-size:19px;letter-spacing:-.3px}
+.lv .s{font-weight:700;font-size:12px;color:var(--ink2);margin-top:2px}
+.lv .stars{position:absolute;top:12px;right:12px;font-weight:800;font-size:13px;color:#b07a00;
+  background:#fff6dd;border-radius:99px;padding:3px 9px}
+.lv .art{position:absolute;right:8px;bottom:6px;width:46px;height:46px;opacity:.95}
+.lv .art svg{width:100%;height:100%}
+.lv.l0{background:linear-gradient(160deg,#fff 60%,#ffe6c9)}
+.lv.l1{background:linear-gradient(160deg,#fff 60%,#d9f4ec)}
+.lv.l2{background:linear-gradient(160deg,#fff 60%,#dceafc)}
+.lv.l3{background:linear-gradient(160deg,#fff 60%,#ffe1ea)}
+.lv.l4{background:linear-gradient(160deg,#fff 60%,#eee6ff)}
+.lv.l5{background:linear-gradient(160deg,#fff 60%,#e6f7d9)}
+
+/* ---------- level map ---------- */
+.stations{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px;flex:1;align-content:center}
+.st{position:relative;background:#fff;border-radius:22px;padding:14px 12px;box-shadow:var(--shadow);
+  min-height:118px;text-align:left}
+.st:active{transform:translateY(2px);box-shadow:var(--shadow-sm)}
+.st .ico{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;margin-bottom:8px}
+.st .ico .pic{width:28px;height:28px}
+.st .nm{font-weight:900;font-size:16px;letter-spacing:-.2px}
+.st .cnt{font-weight:700;font-size:12px;color:var(--ink2);margin-top:2px}
+.st .ring{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;
+  background:conic-gradient(var(--teal) var(--p,0%), #f1e7db 0);display:grid;place-items:center}
+.st .ring b{width:26px;height:26px;border-radius:50%;background:#fff;display:grid;place-items:center;
+  font-size:11px;font-weight:800;color:var(--ink2)}
+
+/* ---------- generic card ---------- */
+.card{background:#fff;border-radius:22px;padding:16px;box-shadow:var(--shadow);margin-top:10px}
+.center{display:flex;flex-direction:column;align-items:center;text-align:center}
+.bigpic{width:min(52vw,190px);height:min(52vw,190px);margin:6px auto 2px}
+.bigpic svg,.bigpic .pic{width:100%;height:100%}
+.word{font-size:34px;font-weight:900;letter-spacing:-.8px;margin:6px 0 0;text-transform:lowercase}
+.ex{color:var(--ink2);font-weight:700;margin-top:6px;font-size:15px;line-height:1.35}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.btn{background:var(--teal);color:#fff;border-radius:16px;padding:14px 20px;font-weight:900;font-size:16px;
+  box-shadow:0 4px 0 #0d8a74;min-width:120px}
+.btn:active{transform:translateY(3px);box-shadow:none}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:var(--shadow-sm)}
+.btn.small{padding:10px 14px;font-size:14px;min-width:0;border-radius:14px}
+.btn[disabled]{opacity:.45}
+
+/* ---------- word grid ---------- */
+.cats{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 10px;-webkit-overflow-scrolling:touch}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:0 0 auto;background:#fff;border-radius:99px;padding:9px 14px;font-weight:800;font-size:14px;
+  box-shadow:var(--shadow-sm)}
+.cat.on{background:var(--teal);color:#fff;box-shadow:0 2px 0 #0d8a74}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.wc{background:#fff;border-radius:18px;padding:10px 6px 8px;box-shadow:var(--shadow-sm);text-align:center}
+.wc:active{transform:translateY(2px)}
+.wc .pic{width:46px;height:46px}
+.wc .t{font-weight:800;font-size:13px;margin-top:4px;line-height:1.1;word-break:break-word}
+.wc.seen{background:#f2fbf6}
+
+/* ---------- quiz ---------- */
+.q{font-size:22px;font-weight:800;line-height:1.4;text-align:center;margin:4px 0 2px}
+.opts{display:grid;gap:10px;margin-top:12px}
+.opt{background:#fffaf2;border-radius:18px;padding:16px;font-weight:800;font-size:19px;
+  box-shadow:inset 0 0 0 2px #f3e6d5,0 2px 0 #efe0cf;text-align:center}
+.opt:active{transform:translateY(2px)}
+.opt.good{background:#d9f7e6;box-shadow:0 2px 0 #9fdcbb;color:#14683f}
+.opt.bad{background:#ffe1e1;box-shadow:0 2px 0 #f3b6b6;color:#8f2222}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.picbtn{background:#fff;border-radius:22px;padding:10px;box-shadow:var(--shadow);aspect-ratio:1/1;
+  display:grid;place-items:center}
+.picbtn:active{transform:translateY(2px)}
+.picbtn .pic{width:min(34vw,120px);height:min(34vw,120px)}
+.picbtn.good{background:#d9f7e6;box-shadow:0 3px 0 #9fdcbb}
+.picbtn.bad{background:#ffe1e1;box-shadow:0 3px 0 #f3b6b6}
+.hint{text-align:center;font-weight:800;font-size:15px;color:var(--ink2);margin-top:10px;min-height:22px}
+.hint.good{color:#178a5a}
+.hint.bad{color:#c23b3b}
+
+/* ---------- sentence builder ---------- */
+.scene{font-size:0;text-align:center;margin:2px 0 6px}
+.scene .pic{width:84px;height:84px}
+.answerline{min-height:64px;background:#fff;border-radius:18px;padding:10px;box-shadow:inset 0 0 0 2px #f3e6d6;
+  display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start}
+.tile{background:#eef7ff;border-radius:14px;padding:10px 14px;font-weight:800;font-size:18px;
+  box-shadow:0 2px 0 #cfe4f7}
+.tile:active{transform:translateY(2px)}
+.tile.used{opacity:.25}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tile.ans{background:#fff3d6;box-shadow:0 2px 0 #ecd9a8}
+
+/* ---------- write board ---------- */
+.boardwrap{position:relative;background:#fff;border-radius:22px;box-shadow:var(--shadow);padding:8px}
+canvas{display:block;width:100%;height:auto;border-radius:16px;background:#fffdf8;touch-action:none}
+.boardtools{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.scorebar{height:14px;border-radius:99px;background:#f1e7db;overflow:hidden;margin-top:10px}
+.scorebar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffc23c,#2fb27a);transition:width .3s}
+
+/* ---------- shop ---------- */
+.speech{position:relative;background:#fff;border-radius:20px;padding:14px 16px;box-shadow:var(--shadow);
+  font-weight:800;font-size:19px;line-height:1.35;text-align:center}
+.speech:after{content:"";position:absolute;left:50%;bottom:-9px;width:18px;height:18px;background:#fff;
+  transform:translateX(-50%) rotate(45deg);border-radius:3px}
+.shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.item{position:relative;background:#fff;border-radius:18px;padding:8px 4px;box-shadow:var(--shadow-sm);text-align:center}
+.item:active{transform:translateY(2px)}
+.item .pic{width:44px;height:44px}
+.item .nm{font-weight:800;font-size:12px;margin-top:2px}
+.item .pr{font-weight:800;font-size:11px;color:#b07a00;background:#fff6dd;border-radius:99px;
+  padding:1px 7px;display:inline-block;margin-top:3px}
+.item .n{position:absolute;top:-6px;right:-6px;min-width:24px;height:24px;border-radius:99px;background:var(--teal);
+  color:#fff;font-weight:900;font-size:13px;display:grid;place-items:center;padding:0 5px}
+.item.sel{box-shadow:0 0 0 3px var(--teal), var(--shadow-sm)}
+.basket{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;font-weight:800;
+  color:var(--ink2)}
+
+/* ---------- story ---------- */
+.storytext{font-size:21px;font-weight:700;line-height:1.75;text-align:center;margin-top:8px}
+.blank{display:inline-block;min-width:92px;border-bottom:3px dashed #d8b48a;color:var(--teal);font-weight:900}
+.blank.filled{border-bottom-color:var(--teal)}
+.pagenum{text-align:center;font-weight:800;font-size:12px;color:var(--ink2);margin-top:6px}
+
+/* ---------- overlay ---------- */
+.overlay{position:fixed;inset:0;background:rgba(43,33,24,.45);display:grid;place-items:center;z-index:50;
+  padding:20px;backdrop-filter:blur(2px)}
+.overlay .card{margin:0;max-width:420px;width:100%;text-align:center}
+.overlay h2{margin:6px 0 4px;font-size:24px}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
+.dot{position:absolute;width:10px;height:10px;border-radius:3px;animation:fall 1.2s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.9}}
+
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="top hide" id="top"></div>
+  <div id="screen"></div>
+</div>
+<script>
+
+
+
+</script>
+
+<script type="text/plain" id="appsrc">/* Magic English - offline English learning game, KG1 to Grade 4. */
+(function () {
+  'use strict';
+
+  var C = window.CONTENT, EM = window.EMOJI || {};
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var screenEl = document.getElementById('screen');
+  var topEl = document.getElementById('top');
+
+  function pic(e) { return '<span class="pic">' + (EM[e] || '') + '</span>'; }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+
+  /* ---------------- state ---------------- */
+  var KEY = 'magicenglish.v1';
+  var S = { lv: 0, sound: true, p: {}, stars: {}, seen: {} };
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (raw) {
+      var o = JSON.parse(raw);
+      if (o && typeof o === 'object') {
+        S.lv = o.lv || 0; S.sound = o.sound !== false;
+        S.p = o.p || {}; S.stars = o.stars || {}; S.seen = o.seen || {};
+      }
+    }
+  } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  function starsTotal() {
+    var n = 0; for (var k in S.stars) { n += S.stars[k] || 0; } return n;
+  }
+
+  /* ---------------- audio ---------------- */
+  var actx = null;
+  function unlockAudio() {
+    if (!actx) {
+      try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { actx = null; }
+    }
+    if (actx && actx.state === 'suspended') { actx.resume(); }
+  }
+  function tone(freq, start, dur, type, gain) {
+    if (!actx) return;
+    var o = actx.createOscillator(), g = actx.createGain();
+    o.type = type || 'sine'; o.frequency.value = freq;
+    var t = actx.currentTime + start;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(gain || 0.16, t + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + dur + 0.02);
+  }
+  function sfx(ok) {
+    if (!S.sound) return;
+    unlockAudio();
+    if (ok) { tone(660, 0, 0.16, 'sine', 0.18); tone(880, 0.12, 0.2, 'sine', 0.16); }
+    else { tone(200, 0, 0.18, 'square', 0.10); tone(150, 0.14, 0.22, 'square', 0.09); }
+  }
+  function say(text) {
+    if (!S.sound || !text) return;
+    var a = window.AndroidApp;
+    if (a && a.speak) { try { if (a.speak(text)) return; } catch (e) {} }
+    if (window.speechSynthesis) {
+      try {
+        var u = new SpeechSynthesisUtterance(text);
+        u.lang = 'en-US'; u.rate = 0.9; u.pitch = 1.05;
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+  }
+
+  /* ---------------- data helpers ---------------- */
+  var ST = [
+    { k: 'words', nm: 'Words', ico: '📚', col: '#FFB74D' },
+    { k: 'listen', nm: 'Listen', ico: '👂', col: '#4FC3F7' },
+    { k: 'write', nm: 'Write', ico: '✏️', col: '#9575CD' },
+    { k: 'sent', nm: 'Sentences', ico: '🧩', col: '#4DB6AC' },
+    { k: 'gram', nm: 'Grammar', ico: '🧠', col: '#F06292' },
+    { k: 'shop', nm: 'Word shop', ico: '🛒', col: '#FFD54F' },
+    { k: 'stories', nm: 'Stories', ico: '📖', col: '#A1887F' }
+  ];
+  var DATA = { listen: C.listen, write: C.write, sent: C.sent, gram: C.gram, shop: C.shop, stories: C.stories };
+  function levelItems(k, lv) {
+    var src = DATA[k], out = [];
+    for (var i = 0; i < src.length; i++) { if (src[i].l === lv + 1) out.push(src[i]); }
+    return out;
+  }
+  function levelWords(lv) {
+    var out = [];
+    for (var i = 0; i < C.words.length; i++) { if (C.words[i].l === lv + 1) out.push({ w: C.words[i], i: i }); }
+    return out;
+  }
+  function priceOf(i) { return C.prices[i]; }
+  function pkey(k) { return S.lv + ':' + k; }
+  function pget(k) { return S.p[pkey(k)] || 0; }
+  function pset(k, v) { S.p[pkey(k)] = v; save(); }
+  function starsOf(k) { return S.stars[pkey(k)] || 0; }
+  function addStars(k, n) { S.stars[pkey(k)] = starsOf(k) + n; save(); }
+
+  /* ---------------- chrome ---------------- */
+  function top(opts) {
+    if (!opts) { topEl.className = 'top hide'; topEl.innerHTML = ''; return; }
+    topEl.className = 'top';
+    var right = opts.right || '';
+    if (opts.bar !== undefined) {
+      right = '<div class="bar"><i style="width:' + Math.round(opts.bar * 100) + '%"></i></div>' + right;
+    }
+    topEl.innerHTML =
+      '<button class="iconbtn" id="backBtn" aria-label="Back">' +
+      '<svg viewBox="0 0 24 24" width="26" height="26"><path d="M15 5l-7 7 7 7" fill="none" stroke="#2b2118" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+      '</button>' +
+      '<div class="title">' + opts.title + (opts.sub ? '<small>' + opts.sub + '</small>' : '') + '</div>' +
+      right;
+    $('#backBtn').onclick = function () { back(); };
+  }
+
+  var NAV = [];
+  function push(fn, arg) { NAV.push({ fn: fn, arg: arg }); fn(arg); }
+  function back() {
+    if ($('.overlay')) { closeOverlay(); return 'handled'; }
+    if (NAV.length > 1) { NAV.pop(); var top1 = NAV[NAV.length - 1]; top1.fn(top1.arg, true); return 'handled'; }
+    return 'exit';
+  }
+  window.__back = function () { return back(); };
+
+  function overlay(html, cls) {
+    closeOverlay();
+    var d = document.createElement('div');
+    d.className = 'overlay';
+    d.innerHTML = '<div class="card ' + (cls || '') + '">' + html + '</div>';
+    document.body.appendChild(d);
+    return d;
+  }
+  function closeOverlay() { var o = $('.overlay'); if (o && o.parentNode) o.parentNode.removeChild(o); }
+
+  function confetti() {
+    var box = document.createElement('div');
+    box.className = 'confetti';
+    var cols = ['#ffc23c', '#2fb27a', '#3fa9f5', '#ff6b6b', '#9575cd'];
+    for (var i = 0; i < 26; i++) {
+      var d = document.createElement('div');
+      d.className = 'dot';
+      d.style.left = (Math.random() * 100) + '%';
+      d.style.top = '-20px';
+      d.style.background = cols[i % cols.length];
+      d.style.animationDelay = (Math.random() * 0.4) + 's';
+      box.appendChild(d);
+    }
+    document.body.appendChild(box);
+    setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 1800);
+  }
+
+  /* ---------------- home ---------------- */
+  function home() {
+    NAV = [{ fn: home }];
+    top(null);
+    var arts = ['🌱', '🐣', '🚀', '🎈', '🏆', '🌟'];
+    var h = '<div class="hero"><h1>' + pic('✨') + ' Magic English</h1>' +
+      '<p>Words, sounds, sentences and stories</p></div><div class="levels">';
+    for (var i = 0; i < 6; i++) {
+      var st = 0;
+      for (var k in S.stars) { if (k.indexOf(i + ':') === 0) st += S.stars[k] || 0; }
+      h += '<button class="lv l' + i + '" data-lv="' + i + '">' +
+        '<div class="n">' + C.levels[i].n + '</div>' +
+        '<div class="s">' + C.levels[i].s + '</div>' +
+        (st ? '<div class="stars">★ ' + st + '</div>' : '') +
+        '<span class="art">' + pic(arts[i]) + '</span></button>';
+    }
+    h += '</div>' +
+      '<div class="row" style="margin-top:16px">' +
+      '<button class="btn ghost small" id="soundBtn">' + (S.sound ? '🔊 Sound on' : '🔇 Sound off') + '</button>' +
+      '<span class="chip">' + pic('⭐') + ' ' + starsTotal() + '</span></div>';
+    screenEl.innerHTML = '<div class="screen homescr">' + h + '</div>';
+    var bs = screenEl.querySelectorAll('.lv');
+    for (var j = 0; j < bs.length; j++) {
+      bs[j].onclick = function () {
+        unlockAudio();
+        S.lv = parseInt(this.getAttribute('data-lv'), 10); save();
+        push(levelMap, S.lv);
+      };
+    }
+    $('#soundBtn').onclick = function () {
+      S.sound = !S.sound; save();
+      this.textContent = S.sound ? '🔊 Sound on' : '🔇 Sound off';
+      if (S.sound) { unlockAudio(); sfx(true); }
+    };
+  }
+
+  /* ---------------- level map ---------------- */
+  function levelMap(lv) {
+    S.lv = lv;
+    var lvWords = levelWords(lv);
+    var seen = S.seen[lv] || {};
+    var seenCount = 0;
+    for (var i = 0; i < lvWords.length; i++) { if (seen[lvWords[i].i]) seenCount++; }
+    top({
+      title: C.levels[lv].n,
+      sub: C.levels[lv].s,
+      right: '<span class="chip">' + pic('⭐') + ' ' + (function () {
+        var n = 0; for (var k in S.stars) { if (k.indexOf(lv + ':') === 0) n += S.stars[k] || 0; } return n;
+      })() + '</span>'
+    });
+    var h = '<div class="stations">';
+    for (var s = 0; s < ST.length; s++) {
+      var st = ST[s], pct = 0, cnt = '';
+      if (st.k === 'words') {
+        pct = lvWords.length ? seenCount / lvWords.length : 0;
+        cnt = seenCount + ' of ' + lvWords.length + ' words';
+      } else if (st.k === 'stories') {
+        var stories = levelItems('stories', lv);
+        pct = stories.length ? (pget('stories') % stories.length) / stories.length : 0;
+        cnt = stories.length + ' stories';
+      } else {
+        var arr = levelItems(st.k, lv);
+        var idx = pget(st.k);
+        pct = arr.length ? Math.min(1, idx / arr.length) : 0;
+        cnt = arr.length + ' questions';
+      }
+      h += '<button class="st" data-k="' + st.k + '">' +
+        '<span class="ring" style="--p:' + Math.round(pct * 100) + '%"><b>' + Math.round(pct * 100) + '</b></span>' +
+        '<span class="ico" style="background:' + st.col + '33">' + pic(st.ico) + '</span>' +
+        '<div class="nm">' + st.nm + '</div><div class="cnt">' + cnt + '</div></button>';
+    }
+    h += '</div>';
+    screenEl.innerHTML = '<div class="screen">' + h + '</div>';
+    var bs = screenEl.querySelectorAll('.st');
+    for (var j = 0; j < bs.length; j++) {
+      bs[j].onclick = function () { unlockAudio(); openStation(this.getAttribute('data-k')); };
+    }
+  }
+
+  function openStation(k) {
+    if (k === 'words') { push(wordsScreen, S.lv); return; }
+    if (k === 'stories') { push(storyScreen, { story: pget('stories') }); return; }
+    startRound(k);
+  }
+
+  /* ---------------- round engine ---------------- */
+  var SESS = null;
+  function startRound(k) {
+    var arr = levelItems(k, S.lv);
+    if (!arr.length) return;
+    var start = pget(k) % arr.length;
+    var batch = [];
+    for (var i = 0; i < 10 && i < arr.length; i++) { batch.push(arr[(start + i) % arr.length]); }
+    SESS = { k: k, lv: S.lv, items: batch, idx: 0, right: 0, start: start };
+    NAV.push({ fn: function () { renderRound(); } });
+    renderRound();
+  }
+
+  function renderRound() {
+    var k = SESS.k, it = SESS.items[SESS.idx];
+    var label = '';
+    for (var i = 0; i < ST.length; i++) { if (ST[i].k === k) label = ST[i].nm; }
+    top({
+      title: label, sub: C.levels[SESS.lv].n,
+      bar: (SESS.idx) / SESS.items.length,
+      right: '<span class="chip">' + pic('⭐') + ' ' + SESS.right + '</span>'
+    });
+    if (k === 'listen') return renderListen(it);
+    if (k === 'write') return renderWrite(it);
+    if (k === 'sent') return renderSent(it);
+    if (k === 'gram') return renderGram(it);
+    if (k === 'shop') return renderShop(it);
+  }
+
+  function nextItem() {
+    SESS.idx++;
+    if (SESS.idx >= SESS.items.length) { finishRound(); return; }
+    renderRound();
+  }
+
+  function finishRound() {
+    var k = SESS.k;
+    pset(k, (SESS.start + SESS.items.length) % Math.max(1, levelItems(k, SESS.lv).length));
+    addStars(k, SESS.right);
+    confetti(); sfx(true);
+    var perfect = SESS.right === SESS.items.length;
+    overlay('<div style="width:90px;height:90px;margin:0 auto">' + pic(perfect ? '🏆' : '🌟') + '</div>' +
+      '<h2>' + (perfect ? 'Perfect!' : 'Well done!') + '</h2>' +
+      '<div class="ex">' + SESS.right + ' of ' + SESS.items.length + ' right</div>' +
+      '<div class="row"><button class="btn" id="againBtn">Keep going</button>' +
+      '<button class="btn ghost" id="mapBtn">Map</button></div>');
+    $('#againBtn').onclick = function () { closeOverlay(); startRound(k); };
+    $('#mapBtn').onclick = function () { closeOverlay(); back(); };
+  }
+
+  /* ---------------- listen ---------------- */
+  function renderListen(it) {
+    var word = C.words[it.w];
+    var text = it.s || word.w;
+    var h = '<div class="card center">' +
+      '<button class="iconbtn" id="hearBtn" style="width:76px;height:76px;border-radius:24px">' + pic('🔈') + '</button>' +
+      '<div class="ex" style="margin-top:8px">' + (it.s ? 'Which picture matches?' : 'Which picture is this word?') + '</div>' +
+      '<div class="pics" style="width:100%">';
+    for (var i = 0; i < it.o.length; i++) {
+      var e = it.o[i];
+      if (typeof e === 'number') { e = C.words[e] ? C.words[e].e : ''; }
+      h += '<button class="picbtn" data-i="' + i + '">' + pic(e) + '</button>';
+    }
+    h += '</div><div class="hint" id="hint"></div></div>';
+    screenEl.innerHTML = '<div class="screen">' + h + '</div>';
+    say(text);
+    $('#hearBtn').onclick = function () { say(text); };
+    var btns = screenEl.querySelectorAll('.picbtn');
+    for (var j = 0; j < btns.length; j++) {
+      btns[j].onclick = function () {
+        var i = parseInt(this.getAttribute('data-i'), 10);
+        var ok = i === it.a;
+        this.className = 'picbtn ' + (ok ? 'good' : 'bad');
+        if (!ok) { btns[it.a].className = 'picbtn good'; }
+        var hint = $('#hint');
+        hint.className = 'hint ' + (ok ? 'good' : 'bad');
+        hint.textContent = (ok ? 'Yes! ' : 'The answer is: ') + text;
+        sfx(ok);
+        if (ok) { SESS.right++; }
+        setTimeout(nextItem, ok ? 900 : 1500);
+      };
+    }
+  }
+
+  /* ---------------- grammar ---------------- */
+  function renderGram(it) {
+    var h = '<div class="card">' +
+      (it.e ? '<div class="center" style="margin-bottom:4px"><span style="width:64px;height:64px">' + pic(it.e) + '</span></div>' : '') +
+      '<div class="q">' + esc(it.q).replace(/___/g, '<span style="color:#17a58c">____</span>') + '</div>' +
+      '<div class="opts">';
+    for (var i = 0; i < it.o.length; i++) {
+      h += '<button class="opt" data-i="' + i + '">' + esc(it.o[i]) + '</button>';
+    }
+    h += '</div><div class="hint" id="hint"></div></div>';
+    screenEl.innerHTML = '<div class="screen">' + h + '</div>';
+    var btns = screenEl.querySelectorAll('.opt');
+    for (var j = 0; j < btns.length; j++) {
+      btns[j].onclick = function () {
+        var i = parseInt(this.getAttribute('data-i'), 10);
+        var ok = i === it.a;
+        this.className = 'opt ' + (ok ? 'good' : 'bad');
+        if (!ok) { btns[it.a].className = 'opt good'; }
+        var hint = $('#hint');
+        hint.className = 'hint ' + (ok ? 'good' : 'bad');
+        hint.textContent = (ok ? 'Correct! ' : 'Answer: ' + it.o[it.a] + '. ') + (it.y || '');
+        sfx(ok);
+        if (ok) { SESS.right++; }
+        setTimeout(nextItem, ok ? 1200 : 2200);
+      };
+    }
+  }
+
+  /* ---------------- sentences ---------------- */
+  function renderSent(it) {
+    var answer = [];
+    var h = '<div class="card">' +
+      '<div class="scene">' + pic(it.e) + '</div>' +
+      '<div class="ex" style="text-align:center;margin-bottom:6px">Put the words in order</div>' +
+      '<div class="answerline" id="ans"></div>' +
+      '<div class="tiles" id="tiles">';
+    for (var i = 0; i < it.t.length; i++) {
+      h += '<button class="tile" data-i="' + i + '">' + esc(it.t[i]) + '</button>';
+    }
+    h += '</div><div class="row">' +
+      '<button class="btn ghost small" id="undoBtn">Undo</button>' +
+      '<button class="btn small" id="checkBtn">Check</button></div>' +
+      '<div class="hint" id="hint"></div></div>';
+    screenEl.innerHTML = '<div class="screen">' + h + '</div>';
+    var ans = $('#ans'), hint = $('#hint');
+    function draw() {
+      var h2 = '';
+      for (var i = 0; i < answer.length; i++) { h2 += '<span class="tile ans">' + esc(it.t[answer[i]]) + '</span>'; }
+      ans.innerHTML = h2;
+      var tiles = $('#tiles').children;
+      for (var j = 0; j < tiles.length; j++) {
+        var used = answer.indexOf(j) >= 0;
+        tiles[j].className = 'tile' + (used ? ' used' : '');
+      }
+    }
+    var tiles = screenEl.querySelectorAll('.tile');
+    for (var j = 0; j < tiles.length; j++) {
+      tiles[j].onclick = function () {
+        var i = parseInt(this.getAttribute('data-i'), 10);
+        if (answer.indexOf(i) >= 0) return;
+        answer.push(i); draw();
+      };
+    }
+    $('#undoBtn').onclick = function () { answer.pop(); draw(); };
+    $('#checkBtn').onclick = function () {
+      var got = [];
+      for (var i = 0; i < answer.length; i++) { got.push(it.t[answer[i]]); }
+      var ok = got.join(' ') === it.s;
+      hint.className = 'hint ' + (ok ? 'good' : 'bad');
+      hint.textContent = ok ? 'Yes! ' + it.s : 'Try again';
+      sfx(ok);
+      if (ok) { SESS.right++; say(it.s); setTimeout(nextItem, 1500); }
+      else { answer = []; draw(); }
+    };
+    draw();
+  }
+
+  /* ---------------- write board ---------------- */
+  function renderWrite(it) {
+    var h = '<div class="card">' +
+      '<div class="ex" style="text-align:center;margin-bottom:8px">' +
+      (it.k === 'letter' ? 'Trace the letter' : it.k === 'word' ? 'Write the word' : 'Write the sentence') +
+      '</div>' +
+      '<div class="boardwrap"><canvas id="board"></canvas></div>' +
+      '<div class="scorebar"><i id="scoreFill"></i></div>' +
+      '<div class="row">' +
+      '<button class="btn ghost small" id="hearBtn">' + pic('🔈') + ' Hear</button>' +
+      '<button class="btn ghost small" id="clearBtn">Clear</button>' +
+      '<button class="btn small" id="doneBtn">Done</button>' +
+      '</div><div class="hint" id="hint"></div></div>';
+    screenEl.innerHTML = '<div class="screen">' + h + '</div>';
+    say(it.say || it.x);
+    $('#hearBtn').onclick = function () { say(it.say || it.x); };
+    var cv = $('#board'), ctx = cv.getContext('2d');
+    var W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var mask = {}, maskCount = 0, inked = {}, drawn = [], strokes = [];
+    var LAY = { lines: [it.x], size: 40 };
+    var CELL = 8, RAD = 15;
+    function setup() {
+      var wrapW = cv.parentElement.clientWidth - 16;
+      W = wrapW; H = Math.round(Math.min(wrapW * 0.9, 300));
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      cv.style.height = H + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      LAY = layoutText();
+      drawGhost();
+      buildMask();
+    }
+    function fontFor(size) {
+      return '800 ' + size + 'px Nunito, Quicksand, Segoe UI, Roboto, sans-serif';
+    }
+    function lineYs(n) { return n === 1 ? [H * 0.52] : [H * 0.34, H * 0.68]; }
+    function layoutText() {
+      var txt = it.x, maxW = W - 24;
+      var base = it.k === 'letter' ? Math.min(H * 0.72, 150) : Math.min(H * 0.46, 76);
+      var size = base;
+      while (size > 12) {
+        ctx.font = fontFor(size);
+        if (ctx.measureText(txt).width <= maxW) break;
+        size -= 2;
+      }
+      if (size >= 24 || txt.indexOf(' ') < 0) return { lines: [txt], size: size };
+      var words = txt.split(' ');
+      for (var s2 = Math.min(base, Math.round(H * 0.30)); s2 >= 20; s2 -= 2) {
+        ctx.font = fontFor(s2);
+        var l1 = '', l2 = '';
+        for (var i = 0; i < words.length; i++) {
+          var cand = l1 ? l1 + ' ' + words[i] : words[i];
+          if (!l2 && ctx.measureText(cand).width <= maxW) { l1 = cand; }
+          else { l2 = l2 ? l2 + ' ' + words[i] : words[i]; }
+        }
+        if (l2 && ctx.measureText(l2).width <= maxW) return { lines: [l1, l2], size: s2 };
+      }
+      return { lines: [txt], size: size };
+    }
+    function drawGhost() {
+      ctx.clearRect(0, 0, W, H);
+      ctx.font = fontFor(LAY.size);
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      var ys = lineYs(LAY.lines.length);
+      ctx.fillStyle = '#efe3d4';
+      for (var i = 0; i < LAY.lines.length; i++) ctx.fillText(LAY.lines[i], W / 2, ys[i]);
+      ctx.strokeStyle = '#e2d2be'; ctx.lineWidth = 1;
+      ctx.setLineDash([6, 6]);
+      for (var j = 0; j < ys.length; j++) {
+        var yb = ys[j] + LAY.size * 0.72;
+        ctx.beginPath(); ctx.moveTo(12, yb); ctx.lineTo(W - 12, yb); ctx.stroke();
+      }
+      ctx.setLineDash([]);
+    }
+    function buildMask() {
+      mask = {}; maskCount = 0;
+      var off = document.createElement('canvas');
+      off.width = cv.width; off.height = cv.height;
+      var c2 = off.getContext('2d');
+      c2.setTransform(dpr, 0, 0, dpr, 0, 0);
+      c2.font = fontFor(LAY.size);
+      c2.textAlign = 'center'; c2.textBaseline = 'middle';
+      c2.fillStyle = '#000';
+      var ys2 = lineYs(LAY.lines.length);
+      for (var li = 0; li < LAY.lines.length; li++) c2.fillText(LAY.lines[li], W / 2, ys2[li]);
+      var data = c2.getImageData(0, 0, off.width, off.height).data;
+      var step = Math.max(1, Math.round(CELL * dpr / 2));
+      for (var y = 0; y < off.height; y += step) {
+        for (var x = 0; x < off.width; x += step) {
+          if (data[(y * off.width + x) * 4 + 3] > 40) {
+            var cx = Math.floor(x / (CELL * dpr)), cy = Math.floor(y / (CELL * dpr));
+            var key = cx + ',' + cy;
+            if (!mask[key]) { mask[key] = 1; maskCount++; }
+          }
+        }
+      }
+    }
+    function ink(x, y) {
+      var cx = Math.floor(x / CELL), cy = Math.floor(y / CELL);
+      var r = Math.ceil(RAD / CELL);
+      for (var dy = -r; dy <= r; dy++) {
+        for (var dx = -r; dx <= r; dx++) {
+          if (dx * dx + dy * dy <= r * r) {
+            var key = (cx + dx) + ',' + (cy + dy);
+            if (!inked[key]) { inked[key] = 1; }
+          }
+        }
+      }
+    }
+    var drawing = false, last = null;
+    function pos(ev) {
+      var r = cv.getBoundingClientRect();
+      var t = ev.touches ? ev.touches[0] : ev;
+      return { x: (t.clientX - r.left), y: (t.clientY - r.top) };
+    }
+    function start(ev) {
+      ev.preventDefault();
+      drawing = true; last = pos(ev);
+      strokes.push([last]);
+      ctx.strokeStyle = '#3b2f26'; ctx.lineWidth = 14; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(last.x + 0.1, last.y + 0.1); ctx.stroke();
+      ink(last.x, last.y);
+    }
+    function move(ev) {
+      if (!drawing) return;
+      ev.preventDefault();
+      var p = pos(ev);
+      ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke();
+      ink(p.x, p.y);
+      last = p;
+    }
+    function end(ev) { drawing = false; }
+    cv.addEventListener('pointerdown', start);
+    cv.addEventListener('pointermove', move);
+    cv.addEventListener('pointerup', end);
+    cv.addEventListener('pointercancel', end);
+    cv.addEventListener('touchstart', start, { passive: false });
+    cv.addEventListener('touchmove', move, { passive: false });
+    cv.addEventListener('touchend', end);
+
+    function score() {
+      if (!maskCount) return 0;
+      var hit = 0;
+      for (var key in mask) { if (inked[key]) hit++; }
+      return hit / maskCount;
+    }
+    function reset() { inked = {}; strokes = []; drawGhost(); var sb = $('#scoreFill'); if (sb) sb.style.width = '0'; }
+    $('#clearBtn').onclick = reset;
+    $('#doneBtn').onclick = function () {
+      var sc = score();
+      var ok = sc >= 0.55;
+      $('#scoreFill').style.width = Math.round(sc * 100) + '%';
+      var hint = $('#hint');
+      hint.className = 'hint ' + (ok ? 'good' : 'bad');
+      hint.textContent = ok ? 'Great writing! ' + Math.round(sc * 100) + '%' : 'Try to follow the shape: ' + Math.round(sc * 100) + '%';
+      sfx(ok);
+      if (ok) {
+        SESS.right++;
+        say(it.say || it.x);
+        setTimeout(nextItem, 1400);
+      }
+    };
+    setup();
+    window.addEventListener('resize', function () { if (!document.getElementById('board')) return; setup(); reset(); });
+  }
+
+  /* ---------------- shop ---------------- */
+  function renderShop(it) {
+    var basket = {};
+    var h = '<div class="speech">' + esc(it.s) + '</div>' +
+      '<div class="row" style="margin-top:10px">' +
+      '<button class="btn ghost small" id="hearBtn">' + pic('🔈') + ' Hear again</button></div>' +
+      '<div class="shelf" id="shelf">';
+    for (var i = 0; i < it.sh.length; i++) {
+      var wi = it.sh[i], w = C.words[wi];
+      h += '<button class="item" data-w="' + wi + '">' +
+        '<span class="n" data-n="' + wi + '" style="display:none">0</span>' +
+        '<span class="pic">' + (EM[w.e] || '') + '</span>' +
+        '<div class="nm">' + esc(w.w) + '</div>' +
+        '<div class="pr">' + priceOf(wi) + (priceOf(wi) === 1 ? ' coin' : ' coins') + '</div></button>';
+    }
+    h += '</div><div class="row">' +
+      '<button class="btn ghost small" id="clearBtn">Empty basket</button>' +
+      '<button class="btn small" id="payBtn">Pay</button></div>' +
+      '<div class="hint" id="hint"></div>';
+    screenEl.innerHTML = '<div class="screen shopscr">' + h + '</div>';
+    say(it.s);
+    $('#hearBtn').onclick = function () { say(it.s); };
+    $('#clearBtn').onclick = function () { basket = {}; paint(); };
+    function paint() {
+      var items = screenEl.querySelectorAll('.item');
+      for (var i = 0; i < items.length; i++) {
+        var wi = parseInt(items[i].getAttribute('data-w'), 10);
+        var n = basket[wi] || 0;
+        var badge = items[i].querySelector('.n');
+        badge.style.display = n ? 'grid' : 'none';
+        badge.textContent = n;
+        items[i].className = 'item' + (n ? ' sel' : '');
+      }
+    }
+    var items = screenEl.querySelectorAll('.item');
+    for (var j = 0; j < items.length; j++) {
+      items[j].onclick = function () {
+        var wi = parseInt(this.getAttribute('data-w'), 10);
+        basket[wi] = (basket[wi] || 0) + 1;
+        paint(); sfx(true);
+      };
+    }
+    function check() {
+      var a = it.a, keys = Object.keys(basket).map(Number);
+      if (!keys.length) return false;
+      if (a.t === 'count') {
+        return keys.length === 1 && keys[0] === a.w && basket[a.w] === a.n;
+      }
+      if (a.t === 'pick') {
+        if (keys.length !== a.w.length) return false;
+        for (var i = 0; i < a.w.length; i++) { if (basket[a.w[i]] !== 1) return false; }
+        return true;
+      }
+      if (a.t === 'price') {
+        if (keys.length !== 1) return false;
+        return priceOf(keys[0]) === priceOf(a.w);
+      }
+      if (a.t === 'any') {
+        for (var k = 0; k < keys.length; k++) { if (a.w.indexOf(keys[k]) < 0) return false; }
+        return true;
+      }
+      return false;
+    }
+    $('#payBtn').onclick = function () {
+      var ok = check();
+      var hint = $('#hint');
+      hint.className = 'hint ' + (ok ? 'good' : 'bad');
+      hint.textContent = ok ? 'Thank you! Here you are.' : 'Not quite. Listen again and check the basket.';
+      sfx(ok);
+      if (ok) { SESS.right++; setTimeout(nextItem, 1400); }
+      else { setTimeout(function () { basket = {}; paint(); }, 900); }
+    };
+    paint();
+  }
+
+  /* ---------------- words ---------------- */
+  function wordsScreen(lv) {
+    var lvWords = levelWords(lv);
+    var cats = [], byCat = {};
+    for (var i = 0; i < lvWords.length; i++) {
+      var c = lvWords[i].w.c;
+      if (!byCat[c]) { byCat[c] = []; cats.push(c); }
+      byCat[c].push(lvWords[i]);
+    }
+    var seen = S.seen[lv] || {};
+    var seenCount = 0;
+    for (var q = 0; q < lvWords.length; q++) { if (seen[lvWords[q].i]) seenCount++; }
+    top({
+      title: 'Words', sub: C.levels[lv].n, bar: lvWords.length ? seenCount / lvWords.length : 0,
+      right: '<span class="chip">' + seenCount + '/' + lvWords.length + '</span>'
+    });
+    var h = '<div class="cats" id="cats"><button class="cat on" data-c="*">All</button>';
+    for (var j = 0; j < cats.length; j++) {
+      h += '<button class="cat" data-c="' + esc(cats[j]) + '">' + esc(cats[j]) + '</button>';
+    }
+    h += '</div><div class="grid" id="grid"></div>';
+    screenEl.innerHTML = '<div class="screen">' + h + '</div>';
+    function paint(cat) {
+      var list = cat === '*' ? lvWords : (byCat[cat] || []);
+      var g = '';
+      for (var i = 0; i < list.length; i++) {
+        var w = list[i].w, wi = list[i].i;
+        g += '<button class="wc' + (seen[wi] ? ' seen' : '') + '" data-i="' + wi + '">' +
+          '<span class="pic">' + (EM[w.e] || '') + '</span>' +
+          '<div class="t">' + esc(w.w) + '</div></button>';
+      }
+      $('#grid').innerHTML = g;
+      var bs = screenEl.querySelectorAll('.wc');
+      for (var k = 0; k < bs.length; k++) {
+        bs[k].onclick = function () { showWord(parseInt(this.getAttribute('data-i'), 10)); };
+      }
+    }
+    var catBtns = screenEl.querySelectorAll('.cat');
+    for (var m = 0; m < catBtns.length; m++) {
+      catBtns[m].onclick = function () {
+        var all = screenEl.querySelectorAll('.cat');
+        for (var n = 0; n < all.length; n++) { all[n].className = 'cat'; }
+        this.className = 'cat on';
+        paint(this.getAttribute('data-c'));
+      };
+    }
+    paint('*');
+
+    function showWord(wi) {
+      var w = C.words[wi];
+      if (!S.seen[lv]) S.seen[lv] = {};
+      if (!S.seen[lv][wi]) {
+        S.seen[lv][wi] = 1; save();
+        seen[wi] = 1;
+        var seenNow = 0;
+        for (var q = 0; q < lvWords.length; q++) { if (seen[lvWords[q].i]) seenNow++; }
+        top({
+          title: 'Words', sub: C.levels[lv].n, bar: lvWords.length ? seenNow / lvWords.length : 0,
+          right: '<span class="chip">' + seenNow + '/' + lvWords.length + '</span>'
+        });
+        paint('*');
+      }
+      say(w.w);
+      var d = overlay('<div class="bigpic">' + pic(w.e) + '</div>' +
+        '<div class="word">' + esc(w.w) + '</div>' +
+        '<div class="ex">' + esc(w.x) + '</div>' +
+        '<div class="row">' +
+        '<button class="btn small" id="sayBtn">' + pic('🔈') + ' Say it</button>' +
+        '<button class="btn ghost small" id="closeBtn">Close</button></div>');
+      $('#sayBtn').onclick = function () { say(w.w); setTimeout(function () { say(w.x); }, 900); };
+      $('#closeBtn').onclick = closeOverlay;
+      d.onclick = function (ev) { if (ev.target === d) closeOverlay(); };
+    }
+  }
+
+  /* ---------------- stories ---------------- */
+  function storyScreen(arg) {
+    var stories = levelItems('stories', S.lv);
+    if (!stories.length) { back(); return; }
+    var si = (arg && arg.story !== undefined) ? (arg.story % stories.length) : 0;
+    var st = stories[si];
+    var page = 0, right = 0;
+    top({
+      title: st.t, sub: C.levels[S.lv].n,
+      bar: 0,
+      right: '<span class="chip">' + pic('⭐') + ' ' + right + '</span>'
+    });
+    function render() {
+      if (page >= st.p.length) return renderQuestion();
+      var p = st.p[page];
+      var parts = p.t.split('___');
+      var h = '<div class="card center">' +
+        '<div class="scene" style="width:96px;height:96px">' + pic(p.e) + '</div>' +
+        '<div class="storytext">' + esc(parts[0]) +
+        '<span class="blank" id="blank">?</span>' + esc(parts[1] || '') + '</div>' +
+        '<div class="pagenum">Page ' + (page + 1) + ' of ' + st.p.length + '</div>' +
+        '<div class="opts" id="opts">';
+      for (var i = 0; i < p.o.length; i++) {
+        h += '<button class="opt" data-i="' + i + '">' + esc(p.o[i]) + '</button>';
+      }
+      h += '</div><div class="hint" id="hint"></div></div>';
+      screenEl.innerHTML = '<div class="screen">' + h + '</div>';
+      top({
+        title: st.t, sub: C.levels[S.lv].n, bar: page / (st.p.length + 1),
+        right: '<span class="chip">' + pic('⭐') + ' ' + right + '</span>'
+      });
+      say(p.t.replace('___', ''));
+      var btns = screenEl.querySelectorAll('.opt');
+      for (var j = 0; j < btns.length; j++) {
+        btns[j].onclick = function () {
+          var i = parseInt(this.getAttribute('data-i'), 10);
+          var ok = p.o[i] === p.a;
+          this.className = 'opt ' + (ok ? 'good' : 'bad');
+          var hint = $('#hint');
+          if (ok) {
+            $('#blank').textContent = p.a;
+            $('#blank').className = 'blank filled';
+            hint.className = 'hint good';
+            hint.textContent = 'Yes!';
+            sfx(true); right++; say(p.a);
+            setTimeout(function () { page++; render(); }, 1300);
+          } else {
+            hint.className = 'hint bad';
+            hint.textContent = 'Try another word';
+            sfx(false);
+          }
+        };
+      }
+    }
+    function renderQuestion() {
+      var q = st.q;
+      var h = '<div class="card center">' +
+        '<div style="width:80px;height:80px;margin:0 auto">' + pic('❓') + '</div>' +
+        '<div class="q" style="font-size:19px">' + esc(q.q) + '</div><div class="opts" id="opts">';
+      for (var i = 0; i < q.o.length; i++) {
+        h += '<button class="opt" data-i="' + i + '">' + esc(q.o[i]) + '</button>';
+      }
+      h += '</div><div class="hint" id="hint"></div></div>';
+      screenEl.innerHTML = '<div class="screen">' + h + '</div>';
+      var btns = screenEl.querySelectorAll('.opt');
+      for (var j = 0; j < btns.length; j++) {
+        btns[j].onclick = function () {
+          var i = parseInt(this.getAttribute('data-i'), 10);
+          var ok = i === q.a;
+          this.className = 'opt ' + (ok ? 'good' : 'bad');
+          if (!ok) { btns[q.a].className = 'opt good'; }
+          var hint = $('#hint');
+          hint.className = 'hint ' + (ok ? 'good' : 'bad');
+          hint.textContent = ok ? 'That is right!' : 'The answer is: ' + q.o[q.a];
+          sfx(ok);
+          if (ok) { right++; }
+          setTimeout(function () {
+            var nextIdx = (si + 1) % stories.length;
+            S.p['stories:' + S.lv] = nextIdx;
+            addStars('stories', right);
+            save();
+            confetti(); sfx(true);
+            overlay('<div style="width:90px;height:90px;margin:0 auto">' + pic('📖') + '</div>' +
+              '<h2>The end</h2><div class="ex">' + esc(st.t) + '</div>' +
+              '<div class="row"><button class="btn" id="nextStory">Next story</button>' +
+              '<button class="btn ghost" id="mapBtn">Map</button></div>');
+            $('#nextStory').onclick = function () { closeOverlay(); NAV.pop(); storyScreen({ story: nextIdx }); };
+            $('#mapBtn').onclick = function () { closeOverlay(); back(); };
+          }, ok ? 1200 : 2200);
+        };
+      }
+    }
+    render();
+  }
+
+  /* ---------------- start ---------------- */
+  document.addEventListener('pointerdown', unlockAudio, { once: true });
+  home();
+  save();
+})();
+</script>
+<script>
+(function(){
+  function load(src){return new Promise(function(res,rej){var s=document.createElement('script');s.src=src;s.onload=res;s.onerror=function(){rej(new Error('could not load '+src));};document.body.appendChild(s);});}
+  (async function(){
+    try{
+      window.__C=[];window.__E=[];
+      var c=["c1.js", "c2.js", "c3.js"], e=["e1.js", "e2.js", "e3.js", "e4.js"], i;
+      for(i=0;i<c.length;i++){await load(c[i]);}
+      window.CONTENT=JSON.parse(window.__C.join(''));
+      for(i=0;i<e.length;i++){await load(e[i]);}
+      window.EMOJI=Object.assign({}, ...window.__E);
+      window.__C=null;window.__E=null;
+      var s=document.createElement('script');
+      s.textContent=document.getElementById('appsrc').textContent;
+      document.body.appendChild(s);
+    }catch(err){
+      document.body.innerHTML='<pre style="padding:18px;font:14px monospace;color:#a11">'+err.message+'</pre>';
+    }
+  })();
+})();
+</script>
+
+</body>
+</html>
